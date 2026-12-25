@@ -1,67 +1,132 @@
 import Image from "next/image";
+import Link from "next/link";
+import { buttonVariants } from "@heroui/react";
+import { BrandMark } from "@/components/brand-mark";
+import { HeroLedger } from "@/components/hero-ledger";
 
-export default function Home() {
+const HERO_IMAGE_ALT =
+  "Warehouse storekeeper in a safety vest checking inventory on a tablet beside tall racks of cartons and grain sacks";
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="min-h-svh flex flex-col bg-stone-100 text-ink-900">
+      {/* Mobile top bar */}
+      <header className="flex h-14 items-center justify-between bg-pine-950 px-6 sm:hidden">
+        <BrandMark tone="dark" href="/" />
+        <Link
+          href="/login"
+          className={buttonVariants({
+            variant: "ghost",
+            size: "sm",
+            className:
+              "h-8 rounded-[8px] px-3 text-[13px] font-medium text-dark-ink-100 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-ink-100",
+          })}
+        >
+          Sign in
+        </Link>
+      </header>
+
+      {/* Mobile full-bleed hero image above the dark copy panel */}
+      <div className="relative h-[260px] w-full overflow-hidden bg-pine-900 sm:hidden">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          src="/hero.png"
+          alt={HERO_IMAGE_ALT}
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover object-[78%_32%]"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      </div>
+
+      {/* Hero dark section */}
+      <section className="relative overflow-hidden bg-pine-950 text-dark-ink-100 sm:min-h-[580px] lg:min-h-[calc(100svh-140px)] lg:max-h-[760px]">
+        {/* Desktop full-bleed hero image with calm pine scrim on the left */}
+        <div className="absolute inset-0 hidden sm:block">
+          <Image
+            src="/hero.png"
+            alt={HERO_IMAGE_ALT}
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-[76%_36%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(13,30,27,0.97) 0%, rgba(13,30,27,0.92) 32%, rgba(13,30,27,0.62) 48%, rgba(13,30,27,0.12) 63%, rgba(13,30,27,0) 74%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(13,30,27,0.44) 0%, rgba(13,30,27,0) 20%, rgba(13,30,27,0) 76%, rgba(13,30,27,0.36) 100%)",
+            }}
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* Desktop header resting on top of the scene with quiet high-contrast Sign in */}
+        <header className="relative z-10 mx-auto hidden h-[72px] w-full max-w-[1280px] items-center justify-between px-6 sm:flex md:px-10 lg:px-12">
+          <BrandMark tone="dark" href="/" />
+          <Link
+            href="/login"
+            className={buttonVariants({
+              variant: "outline",
+              size: "sm",
+              className:
+                "h-9 rounded-[8px] border border-dark-ink-100/30 bg-pine-950/75 px-4 text-[14px] font-medium text-dark-ink-100 backdrop-blur-[4px] hover:border-dark-ink-100/50 hover:bg-pine-950/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-ink-100",
+            })}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Sign in
+          </Link>
+        </header>
+
+        {/* Hero copy sitting on calm negative space */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-center px-6 pt-8 pb-8 sm:min-h-[420px] sm:pt-12 sm:pb-32 md:px-10 lg:min-h-[500px] lg:px-12 lg:pt-16 lg:pb-36">
+          <div className="max-w-[520px]">
+            <h1 className="sp-enter text-[40px] leading-[1.06] font-medium tracking-[-0.025em] text-dark-ink-100 sm:text-[50px] lg:text-[56px] lg:leading-[1.04] lg:tracking-[-0.03em]">
+              Your warehouse, counted to the last carton
+            </h1>
+
+            <p className="sp-enter-delay-1 mt-4 max-w-[32rem] text-[15px] leading-[1.55] text-dark-ink-300 sm:mt-5 sm:text-[18px] sm:leading-[1.5]">
+              <span className="sm:hidden">
+                Receive, reserve, transfer and value stock
+              </span>
+              <span className="hidden sm:inline">
+                Receive, reserve, transfer and value stock across every
+                warehouse
+              </span>
+            </p>
+
+            <div className="sp-enter-delay-2 mt-7 flex items-center gap-4 sm:mt-8">
+              <Link
+                href="/login"
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "lg",
+                  className:
+                    "h-12 w-full rounded-[8px] bg-dark-ink-100 px-6 text-[15px] font-medium text-pine-950 shadow-none hover:bg-[#e7e4dc] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-ink-100 sm:h-11 sm:w-auto sm:text-[14px]",
+                })}
+              >
+                Create organization
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Overlapping stock movement ledger band */}
+      <main className="relative z-20 flex-1 bg-stone-100">
+        <div className="mx-auto w-full max-w-[1280px] px-6 sm:-mt-20 md:px-10 lg:-mt-24 lg:px-12">
+          <HeroLedger />
+
+          <footer className="flex flex-col gap-1 border-t border-ink-900/10 py-6 text-[12px] leading-4 text-ink-500 sm:flex-row sm:items-center sm:justify-between sm:border-t-0 sm:py-6">
+            <span>Sample data</span>
+            <span>Multi-warehouse inventory management</span>
+          </footer>
         </div>
       </main>
     </div>

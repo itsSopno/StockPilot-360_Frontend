@@ -1,26 +1,200 @@
 @import "tailwindcss";
+@import "@heroui/styles";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer theme {
+  :root,
+  .light,
+  .default,
+  [data-theme="light"],
+  [data-theme="default"] {
+    /* StockPilot 360 — Grounded warehouse ledger tokens */
+    --sp-pine-950: #0d1e1b;
+    --sp-pine-900: #132925;
+    --sp-pine-800: #1b3a34;
+    --sp-pine-700: #254f47;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+    --sp-stone-50: #f4f7f5;
+    --sp-stone-100: #f3f1ec;
+    --sp-stone-200: #e7e3da;
+    --sp-paper: #ffffff;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --sp-ink-900: #16211e;
+    --sp-ink-700: #465450;
+    --sp-ink-500: #5f6b67;
+
+    --sp-dark-ink-100: #f4f2ec;
+    --sp-dark-ink-300: #c0cac5;
+    --sp-dark-ink-500: #94a39d;
+
+    --sp-teal-700: #0f6559;
+    --sp-teal-800: #0b5147;
+    --sp-orange-600: #c4682b;
+    --sp-kraft-500: #b58b60;
+    --sp-lime-400: #c5d455;
+
+    --sp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* HeroUI v3 semantic token overrides */
+    --radius: 0.5rem;
+    --field-radius: 0.5rem;
+    --border-width: 1px;
+    --field-border-width: 1px;
+
+    --background: var(--sp-stone-50);
+    --foreground: var(--sp-ink-900);
+
+    --surface: var(--sp-paper);
+    --surface-foreground: var(--sp-ink-900);
+    --surface-secondary: #edf1ef;
+    --surface-secondary-foreground: var(--sp-ink-900);
+    --surface-tertiary: #e3e9e6;
+    --surface-tertiary-foreground: var(--sp-ink-900);
+
+    --accent: var(--sp-teal-700);
+    --accent-foreground: #ffffff;
+    --accent-hover: var(--sp-teal-800);
+
+    --muted: var(--sp-ink-500);
+    --border: rgba(22, 33, 30, 0.12);
+    --separator: rgba(22, 33, 30, 0.1);
+    --focus: var(--sp-teal-700);
+    --link: var(--sp-teal-700);
+
+    --field-background: var(--sp-paper);
+    --field-foreground: var(--sp-ink-900);
+    --field-placeholder: #727f7b;
+    --field-border: rgba(22, 33, 30, 0.16);
+    --field-border-hover: rgba(22, 33, 30, 0.28);
+    --field-border-focus: var(--sp-teal-700);
+
+    --danger: #b42318;
+    --danger-foreground: #ffffff;
+    --field-shadow: none;
+    --surface-shadow: 0 1px 2px rgba(13, 30, 27, 0.04), 0 8px 24px rgba(13, 30, 27, 0.06);
+
+    --ease-smooth: var(--sp-ease);
+    --ease-out: var(--sp-ease);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --font-sans: var(--font-ibm-plex-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-pine-950: var(--sp-pine-950);
+  --color-pine-900: var(--sp-pine-900);
+  --color-pine-800: var(--sp-pine-800);
+  --color-pine-700: var(--sp-pine-700);
+
+  --color-stone-50: var(--sp-stone-50);
+  --color-stone-100: var(--sp-stone-100);
+  --color-stone-200: var(--sp-stone-200);
+
+  --color-ink-900: var(--sp-ink-900);
+  --color-ink-700: var(--sp-ink-700);
+  --color-ink-500: var(--sp-ink-500);
+
+  --color-dark-ink-100: var(--sp-dark-ink-100);
+  --color-dark-ink-300: var(--sp-dark-ink-300);
+  --color-dark-ink-500: var(--sp-dark-ink-500);
+
+  --color-teal-700: var(--sp-teal-700);
+  --color-teal-800: var(--sp-teal-800);
+}
+
+@layer components {
+  /* Align HeroUI v3 controls with the 8px control / 16px card radius scale */
+  .button {
+    border-radius: 8px;
+    transition:
+      background-color 150ms var(--sp-ease),
+      border-color 150ms var(--sp-ease),
+      color 150ms var(--sp-ease),
+      opacity 150ms var(--sp-ease),
+      transform 150ms var(--sp-ease);
+  }
+
+  .card {
+    border-radius: 16px;
+  }
+
+  .input,
+  .input-group {
+    border-radius: 8px;
+    box-shadow: none;
+    transition:
+      background-color 150ms var(--sp-ease),
+      border-color 150ms var(--sp-ease),
+      box-shadow 150ms var(--sp-ease);
+  }
+
+  .input:focus,
+  .input[data-focused="true"],
+  .input-group:has(:is(input, textarea):focus:not([data-slot="input-group-prefix"] *, [data-slot="input-group-suffix"] *)) {
+    box-shadow: 0 0 0 3px rgba(15, 101, 89, 0.14);
+  }
+
+  .link {
+    transition:
+      color 150ms var(--sp-ease),
+      opacity 150ms var(--sp-ease);
+  }
+
+  /* Seamless password toggle & clean labels on the minimal 2-field sign-in form */
+  .sp-login-form .input-group__suffix {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    padding-inline-end: 6px;
+  }
+
+  .sp-login-form [data-required="true"]:not([data-slot="radio"]):not([data-slot="checkbox"]) > .label::after,
+  .sp-login-form .label::after {
+    content: none;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--sp-stone-50);
+    color: var(--sp-ink-900);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--sp-stone-50);
+    color: var(--sp-ink-900);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes sp-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sp-enter {
+  animation: sp-fade-rise 420ms var(--sp-ease) both;
+}
+
+.sp-enter-delay-1 {
+  animation: sp-fade-rise 440ms var(--sp-ease) 60ms both;
+}
+
+.sp-enter-delay-2 {
+  animation: sp-fade-rise 460ms var(--sp-ease) 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-enter,
+  .sp-enter-delay-1,
+  .sp-enter-delay-2 {
+    animation: none;
+  }
 }
