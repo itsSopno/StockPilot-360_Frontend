@@ -75,6 +75,48 @@
     --ease-smooth: var(--sp-ease);
     --ease-out: var(--sp-ease);
   }
+
+  .dark,
+  [data-theme="dark"] {
+    --sp-stone-50: #0c1715;
+    --sp-stone-100: #11201d;
+    --sp-stone-200: #192d29;
+    --sp-paper: #132522;
+
+    --sp-ink-900: #f1f4f2;
+    --sp-ink-700: #c3cec9;
+    --sp-ink-500: #8fa09a;
+
+    --background: #0c1715;
+    --foreground: #f1f4f2;
+
+    --surface: #132522;
+    --surface-foreground: #f1f4f2;
+    --surface-secondary: #192d29;
+    --surface-secondary-foreground: #f1f4f2;
+    --surface-tertiary: #1f3833;
+    --surface-tertiary-foreground: #f1f4f2;
+
+    --accent: #22a08e;
+    --accent-foreground: #081412;
+    --accent-hover: #2cb4a0;
+
+    --muted: #8fa09a;
+    --border: rgba(241, 244, 242, 0.12);
+    --separator: rgba(241, 244, 242, 0.1);
+    --focus: #22a08e;
+    --link: #3bc4b0;
+
+    --field-background: #0f1e1b;
+    --field-foreground: #f1f4f2;
+    --field-placeholder: #72857f;
+    --field-border: rgba(241, 244, 242, 0.16);
+    --field-border-hover: rgba(241, 244, 242, 0.28);
+    --field-border-focus: #22a08e;
+
+    --danger: #f04438;
+    --danger-foreground: #ffffff;
+  }
 }
 
 @theme inline {
@@ -89,6 +131,7 @@
   --color-stone-50: var(--sp-stone-50);
   --color-stone-100: var(--sp-stone-100);
   --color-stone-200: var(--sp-stone-200);
+  --color-paper: var(--sp-paper);
 
   --color-ink-900: var(--sp-ink-900);
   --color-ink-700: var(--sp-ink-700);
@@ -103,7 +146,6 @@
 }
 
 @layer components {
-  /* Align HeroUI v3 controls with the 8px control / 16px card radius scale */
   .button {
     border-radius: 8px;
     transition:
@@ -140,7 +182,6 @@
       opacity 150ms var(--sp-ease);
   }
 
-  /* Seamless password toggle & clean labels on the minimal 2-field sign-in form */
   .sp-login-form .input-group__suffix {
     border-inline-start: 0;
     padding-inline-start: 0;

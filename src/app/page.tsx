@@ -103,7 +103,7 @@ export default function HomePage() {
 
             <div className="sp-enter-delay-2 mt-7 flex items-center gap-4 sm:mt-8">
               <Link
-                href="/login"
+                href="/register"
                 className={buttonVariants({
                   variant: "primary",
                   size: "lg",
