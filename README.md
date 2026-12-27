@@ -69,8 +69,8 @@ npm run dev
 
 | Service | URL |
 | --- | --- |
-| App | http://localhost:3000 |
-| API docs (Swagger) | http://localhost:5000/api/docs |
+| App | https://stock-pilot-360-frontend.vercel.app |
+| API docs (Swagger) | https://stockpilot-360-backend.onrender.com/api/docs |
 
 ## Demo accounts
 
